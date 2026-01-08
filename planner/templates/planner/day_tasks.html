@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Список дел на сегодня</title>
+        <style>
+            body {font-family: Arial, padding: 20px; }
+            .row-a {background: #f2f7ff; }
+            .row-b {background: #ffffff; }
+            li {padding: 8px 10px; border-radius: 8px; margin: 6px 0; }
+            .done {color: #666; }
+            .done s {color: #333; }
+
+        </style>
+    </head>
+<body>
+    <h1></h1>
+
+    {% if tasks %}
+        {% regroup tasks by category as grouped_tasks %}
+        {% for group in grouped_tasks %}
+            <div>
+                <h2> Категория: {{group.grouper}}</h2>
+
+                <ol>
+                    {% for task in group.list %}
+                    <li class="{% cycle 'row-a' 'row-b' %}">
+                        <span>{{task.time}}</span>
+                    
+                        {% if task.completed %}
+                            <span class="done">
+                                <s>{{task.title}}</s>
+                                <span>(сделано)</span>
+                            </span>
+                        {% else %}
+                            <span>{{task.title}}</span>
+                        {% endif %}
+                        </li>
+                    {% endfor %}
+                    </ol>
+                </div>
+            {% endfor %}
+
+        {% else %}
+                <p>На сегодня дел нет.</p>
+        {% endif %}
+</body>
+</html>
